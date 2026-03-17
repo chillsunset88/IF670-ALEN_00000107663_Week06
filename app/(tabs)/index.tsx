@@ -1,15 +1,16 @@
-import { Image, ScrollView, StyleSheet, Text, View } from "react-native";
-import { Link, Stack } from "expo-router";
+import { useState } from "react";
+import styles from "../../AppStyles";
+import { Text, View } from "react-native";
+import { NIMInput } from "./input";
 
-export default function App() {
-  return(
-    <>
-      <Stack.Screen options={{ title: "Welcome" }}/>
-      <View style={{flex:1, alignItems: "center", justifyContent: "center"}}>
-        <Link href="../(tabs)/home">Geoffrey Raditya Kawinda - 00000107663</Link>
-      </View>
-    </>
+export default function Index() {
+  const [nim, setNim] = useState("");
+
+  return (
+    <View style={styles.container}>
+      <Text>{nim ? `NIM: ${nim}` : "Masukkan NIM"}</Text>
+      <NIMInput nim={nim} onChange={setNim} />
+    </View>
   );
 }
- 
 
